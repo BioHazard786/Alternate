@@ -24,6 +24,9 @@
 </div>
 
 <div align="center">
+   <a href="https://play.google.com/store/apps/details?id=com.lulu786.Alternate">
+      <img src="get-it-on-google-play.png" alt="Get it on Google Play" width="170">
+   </a>
    <a href="https://apt.izzysoft.de/packages/com.lulu786.Alternate">
       <img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" width="170">
    </a>
