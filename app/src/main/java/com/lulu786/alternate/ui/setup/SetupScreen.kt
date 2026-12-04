@@ -42,10 +42,13 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.lulu786.alternate.BuildConfig
 import com.lulu786.alternate.ui.AppViewModel
 import com.lulu786.alternate.ui.components.SectionCard
 
-private val phonePerms = arrayOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.READ_CALL_LOG)
+private val phonePerms =
+    if (BuildConfig.CALL_LOG) arrayOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.READ_CALL_LOG)
+    else arrayOf(Manifest.permission.READ_PHONE_STATE)
 
 /** First-run permission cards. Skippable, and reachable again from Settings. */
 @Composable
@@ -67,7 +70,7 @@ fun SetupScreen(vm: AppViewModel, onDone: () -> Unit) {
         Text("Set up caller ID", style = MaterialTheme.typography.headlineMedium)
         Text("Alternate needs a few permissions to show who’s calling. You can change these later in Settings.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
         Spacer(Modifier.height(16.dp))
-        PermissionCard("Phone & call log", "So Alternate can see who’s calling.", phone, "Allow") { disclosure = true }
+        PermissionCard(if (BuildConfig.CALL_LOG) "Phone & call log" else "Phone", "So Alternate can see who’s calling.", phone, "Allow") { disclosure = true }
         if (canScreen && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             Spacer(Modifier.height(12.dp))
             PermissionCard("Caller ID app", "Make Alternate your phone’s caller ID app so the popup appears reliably for incoming calls.", screening, "Set") {
@@ -88,7 +91,8 @@ fun SetupScreen(vm: AppViewModel, onDone: () -> Unit) {
         Spacer(Modifier.height(24.dp))
         if (disclosure) DisclosureDialog({ disclosure = false; ask.launch(phonePerms) }, { disclosure = false })
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            if (phone && overlay) Button({ vm.finishSetup(); onDone() }) { Text("Done") }
+            // Without the call log permission, the screening role is the only source of the number on Android 10+.
+            if (phone && overlay && (BuildConfig.CALL_LOG || !canScreen || screening)) Button({ vm.finishSetup(); onDone() }) { Text("Done") }
             else TextButton({ vm.finishSetup(); onDone() }) { Text("Skip for now") }
         }
     }
@@ -102,7 +106,8 @@ private fun DisclosureDialog(onAgree: () -> Unit, onDismiss: () -> Unit) {
         text = {
             Text(
                 "Alternate is a caller ID app. To show who is calling, it reads the phone number of incoming and outgoing calls " +
-                    "(Phone and Call log permissions) and looks it up in the contacts you saved inside Alternate.\n\n" +
+                    "(${if (BuildConfig.CALL_LOG) "Phone and Call log permissions" else "Phone permission and caller ID app role"}) " +
+                    "and looks it up in the contacts you saved inside Alternate.\n\n" +
                     "The number is only compared with your saved contacts, on this device. It is never stored, shared or sent anywhere, " +
                     "and Alternate has no internet access.",
             )

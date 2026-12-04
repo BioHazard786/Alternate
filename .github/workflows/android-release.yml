@@ -61,14 +61,14 @@ jobs:
           } > keystore.properties
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest
+        run: ./gradlew testGithubDebugUnitTest
 
       - name: Build release APK
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleGithubRelease
 
       - name: Verify the APK is signed
         run: |
-          APK=app/build/outputs/apk/release/app-release.apk
+          APK=app/build/outputs/apk/github/release/app-github-release.apk
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
           "$APKSIGNER" verify --print-certs "$APK"
 
@@ -116,9 +116,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "alternate-${TAG}.apk"
+          cp app/build/outputs/apk/github/release/app-github-release.apk "alternate-${TAG}.apk"
           gh release create "$TAG" \
             "alternate-${TAG}.apk" \
-            app/build/outputs/apk/release/output-metadata.json \
+            app/build/outputs/apk/github/release/output-metadata.json \
             --title "Release ${TAG}" \
             --notes-file notes.md

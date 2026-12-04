@@ -6,6 +6,7 @@ import android.content.Intent
 import android.provider.Settings
 import android.telephony.TelephonyManager
 import com.lulu786.alternate.AlternateApp
+import com.lulu786.alternate.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -39,7 +40,9 @@ class CallReceiver : BroadcastReceiver() {
     private fun start(context: Context, intent: Intent) {
         if (callActive || CallOverlay.isShowing) return
         @Suppress("DEPRECATION")
-        val raw = intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER) ?: callServiceNumber ?: return
+        val direct = intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER) ?: callServiceNumber
+        // With the call log permission a second broadcast carries the number, so only the Play build waits.
+        if (direct == null && BuildConfig.CALL_LOG) return
         callActive = true
 
         val app = context.applicationContext
@@ -49,6 +52,14 @@ class CallReceiver : BroadcastReceiver() {
         // The lookup runs off the main thread; 2.x blocked it with runBlocking.
         CoroutineScope(Dispatchers.IO).launch {
             try {
+                // On outgoing calls the screening service reports the number just after OFFHOOK.
+                var number = direct
+                var tries = 0
+                while (number == null && callActive && tries++ < 20) {
+                    delay(100)
+                    number = callServiceNumber
+                }
+                val raw = number ?: run { callActive = false; return@launch }
                 val repo = (app as AlternateApp).container.repo
                 val hit = repo.lookup(PhoneNormalizer.normalize(raw, iso))
                 delay(500) // same settle time as 2.x so the dialer UI is up first

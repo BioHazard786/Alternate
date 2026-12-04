@@ -118,10 +118,17 @@ You can also give Alternate the call screening role during setup, which makes ca
 ```bash
 git clone https://github.com/BioHazard786/Alternate.git
 cd Alternate
-./gradlew assembleDebug
+./gradlew assembleGithubDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/`.
+The APK is written to `app/build/outputs/apk/github/debug/`.
+
+There are two flavors:
+
+| Flavor   | For                          | Difference                                                          |
+| -------- | ---------------------------- | ------------------------------------------------------------------- |
+| `github` | GitHub releases, IzzyOnDroid | Full app                                                            |
+| `play`   | Google Play                  | No call log permission, so no "From recent calls"; the caller popup on Android 10+ needs the caller ID app role |
 
 ### Signed release build
 
@@ -134,13 +141,13 @@ keyAlias=...
 keyPassword=...
 ```
 
-Then run `./gradlew assembleRelease`. The universal APK is written to `app/build/outputs/apk/release/`. Without `keystore.properties` the release APK is left unsigned.
+Then run `./gradlew assembleGithubRelease` for the universal APK (written to `app/build/outputs/apk/github/release/`), or `./gradlew bundlePlayRelease` for the Play bundle (written to `app/build/outputs/bundle/playRelease/`). Without `keystore.properties` the release APK is left unsigned.
 
 ### Tests
 
 ```bash
-./gradlew testDebugUnitTest          # JVM unit tests
-./gradlew connectedDebugAndroidTest  # needs a device or emulator (database migration test)
+./gradlew testGithubDebugUnitTest          # JVM unit tests
+./gradlew connectedGithubDebugAndroidTest  # needs a device or emulator (database migration test)
 ```
 
 ### Releasing

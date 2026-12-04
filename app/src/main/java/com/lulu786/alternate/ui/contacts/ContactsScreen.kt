@@ -1,5 +1,7 @@
 package com.lulu786.alternate.ui.contacts
 
+import com.lulu786.alternate.BuildConfig
+import androidx.compose.material3.FloatingActionButton
 import com.lulu786.alternate.ui.Sym
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -114,6 +116,10 @@ fun ContactsScreen(vm: AppViewModel, onOpen: (Long) -> Unit, onOpenGroup: (Long)
 /** Expressive FAB menu: new contact, or start from someone who recently called. */
 @Composable
 private fun CreateFabMenu(onCreate: () -> Unit, onRecentCalls: () -> Unit, modifier: Modifier) {
+    if (!BuildConfig.CALL_LOG) { // only one action left, so no menu
+        FloatingActionButton(onCreate, modifier.sharedKey("create")) { Icon(Sym.Add, "Add contact") }
+        return
+    }
     var expanded by rememberSaveable { mutableStateOf(false) }
     BackHandler(expanded) { expanded = false }
     if (expanded) Box(

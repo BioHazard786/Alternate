@@ -59,8 +59,8 @@ git push origin v3.0.0
 
 1. **Check the tag**: compares it with `versionName`
 2. **Set up**: JDK 21 (Temurin) and Gradle
-3. **Test**: `./gradlew testDebugUnitTest`
-4. **Build and sign**: `./gradlew assembleRelease` (R8 minified, one universal APK), signed with your keystore through `keystore.properties`
+3. **Test**: `./gradlew testGithubDebugUnitTest`
+4. **Build and sign**: `./gradlew assembleGithubRelease` (R8 minified, one universal APK), signed with your keystore through `keystore.properties`
 5. **Verify**: `apksigner verify` fails the run if the APK is not signed
 6. **Release notes**: built from `fastlane/.../changelogs/<versionCode>.txt`
 7. **Publish**: `gh release create` attaches the APK and `output-metadata.json`
@@ -86,5 +86,5 @@ Before pushing a tag, you can test the build process locally:
 # keystore.properties (git-ignored) in the project root:
 #   storeFile=release.jks      (relative to app/)
 #   storePassword=...  keyAlias=...  keyPassword=...
-./gradlew assembleRelease
+./gradlew assembleGithubRelease
 ```

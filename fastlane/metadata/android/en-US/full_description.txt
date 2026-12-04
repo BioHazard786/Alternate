@@ -1,16 +1,18 @@
-Alternate is a privacy-focused Android app that tells you who is calling without adding them to your phone's contact list. Perfect for numbers you only need to recognise for a while, because nothing you save here shows up in WhatsApp, Telegram or any other app.
+Alternate is a privacy-focused caller ID app. It tells you who is calling without adding them to your phone's contacts, so numbers you only need to recognise for a while never show up in WhatsApp, Telegram or other apps.
 
-<br><b>Features:</b>
+Features:
 
-- Caller ID popup over incoming and outgoing calls
-- Contacts stay private: never written to your phone's contacts or synced anywhere
-- Shows your saved names in the Google Phone app's call screen
-- Several numbers per contact, with labels and country
-- Groups, favorites and fast A-Z scrolling
-- Search across names, numbers, notes and groups
-- Import and export vCard (.vcf) files
-- App lock with PIN and fingerprint
-- Material 3 Expressive design with dynamic color and AMOLED theme
-- Works fully offline: no internet permission
+• Caller ID popup over incoming and outgoing calls
+• Contacts stay private, never written to your phone's contacts or synced anywhere
+• Several numbers per contact, with labels and country
+• Groups, favorites, search and fast A-Z scrolling
+• Import and export vCard and CSV files
+• Encrypted local backups, on demand or scheduled
+• App lock with PIN and fingerprint
+• Material 3 Expressive design with dynamic color and AMOLED theme
+• Works fully offline, with no internet permission
 
-Keep your contact list clean while never missing an important call again!
+For the popup, set Alternate as your caller ID app during setup. Numbers already in your phone contacts may not show it.
+
+Alternate is open source:
+https://github.com/BioHazard786/Alternate

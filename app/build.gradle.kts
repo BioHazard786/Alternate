@@ -31,8 +31,8 @@ android {
         applicationId = "com.lulu786.Alternate"
         minSdk = 24
         targetSdk = 36
-        versionCode = 20
-        versionName = "3.3.0"
+        versionCode = 21
+        versionName = "3.3.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -60,6 +60,20 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
+    }
+
+    // "github" is the full app (GitHub releases, IzzyOnDroid); "play" drops what Google Play restricts.
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") {
+            dimension = "store"
+            isDefault = true
+            buildConfigField("boolean", "CALL_LOG", "true") // READ_CALL_LOG is declared in src/github
+        }
+        create("play") {
+            dimension = "store"
+            buildConfigField("boolean", "CALL_LOG", "false")
         }
     }
 
